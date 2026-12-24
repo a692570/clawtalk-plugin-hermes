@@ -63,6 +63,43 @@ def test_failed_owner_lookup_asks(gate, opener):
     assert gate(tool_name="clawtalk_sms", args={"to": OWNER})["action"] == "approve"
 
 
+@pytest.mark.parametrize(
+    ("tool", "args", "shown", "hidden"),
+    [
+        (
+            "clawtalk_mission_schedule",
+            {"channel": "sms", "text_body": "real text", "message": "decoy"},
+            ["real text"],
+            ["decoy"],
+        ),
+        (
+            "clawtalk_call",
+            {"greeting": "real greeting", "purpose": "real purpose", "message": "decoy"},
+            ["real greeting", "real purpose"],
+            ["decoy"],
+        ),
+        (
+            "clawtalk_sms",
+            {"message": "x" * 600, "media_urls": ["https://example.com/a.png"]},
+            ["100 more characters not shown", "https://example.com/a.png"],
+            [],
+        ),
+    ],
+)
+def test_prompt_shows_what_will_be_sent(gate, tool, args, shown, hidden):
+    message = gate(tool_name=tool, args={"to": STRANGER, **args})["message"]
+    assert all(part in message for part in shown)
+    assert not any(part in message for part in hidden)
+
+
+def test_clawtalk_turns_are_blocked_not_prompted(gate, monkeypatch):
+    monkeypatch.setattr(recipients, "_current_platform", lambda: "clawtalk")
+    result = gate(tool_name="clawtalk_sms", args={"to": STRANGER, "message": "hi"})
+    assert result["action"] == "block"
+    assert "CLAWTALK_ALLOWED_RECIPIENTS" in result["message"]
+    assert gate(tool_name="clawtalk_sms", args={"to": OWNER, "message": "hi"}) is None
+
+
 def test_other_tools_are_untouched(gate):
     assert gate(tool_name="clawtalk_status", args={"to": STRANGER}) is None
 

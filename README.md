@@ -238,11 +238,14 @@ then enforce your list.
 **Outbound recipients are gated.** `clawtalk_call`, `clawtalk_sms`, and
 `clawtalk_mission_schedule` run without asking only when the number is your
 verified phone (from `GET /v1/me`) or is listed in
-`CLAWTALK_ALLOWED_RECIPIENTS` (comma-separated E.164, or
-`allowed_recipients` in config). Any other number goes to Hermes' approval
-prompt. The send is refused when nobody can answer it, which includes cron
-jobs. Turns that start on ClawTalk cannot resolve a gateway approval command
-(see the next note), so list the numbers you want to reach from a call or text.
+`CLAWTALK_ALLOWED_RECIPIENTS` (comma-separated E.164, also readable from
+`plugins.entries.clawtalk.settings.allowed_recipients` in `config.yaml`). Any other
+number goes to Hermes' approval prompt, which shows the message, greeting, or
+media the tool will send. Your Hermes settings still apply there: the default
+refuses the send when nobody can answer, while `approvals.mode: off` or
+`approvals.cron_mode: approve` let it through. In a turn that started on
+ClawTalk an unlisted number is blocked without a prompt, so list the numbers
+you want to reach from a call or text.
 
 Other notes:
 
