@@ -85,7 +85,7 @@ gateway:
 | `CLAWTALK_AUTO_CONNECT` | `true` | Open the socket at gateway start |
 | `CLAWTALK_SMS_MAX_CHARS` | `300` | Hard cap on SMS replies |
 | `CLAWTALK_ALLOWED_USERS` | — | Local allowlist of E.164 senders (see below) |
-| `CLAWTALK_ALLOWED_RECIPIENTS` | — | Numbers the agent may call or text without approval (see below) |
+| `CLAWTALK_ALLOWED_RECIPIENTS` | (none) | Numbers the agent may call or text without approval (see below) |
 | `CLAWTALK_ALLOW_ALL_USERS` | — | Allow every sender the server delivers |
 | `CLAWTALK_HOME_CHANNEL` | — | Cron delivery target, e.g. `sms:+15551234567` |
 | `CLAWTALK_MISSIONS_ENABLED` | `true` | Register the eleven mission tools |
